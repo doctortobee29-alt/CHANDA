@@ -1,0 +1,157 @@
+
+</think></title>
+<style>
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: 
+        linear-gradient(rgba(255,255,255,0.4), rgba(255,255,255,0.4)),
+        url('https://images.unsplash.com/photo-1597848212624-a19eb35e2651?w=400') 10% 20%/150px no-repeat,
+        url('https://images.unsplash.com/photo-1597848212624-a19eb35e2651?w=400') 80% 30%/180px no-repeat,
+        url('https://images.unsplash.com/photo-1597848212624-a19eb35e2651?w=400') 20% 70%/160px no-repeat,
+        url('https://images.unsplash.com/photo-1597848212624-a19eb35e2651?w=400') 70% 80%/170px no-repeat,
+        url('https://images.unsplash.com/photo-1597848212624-a19eb35e2651?w=400') 40% 10%/140px no-repeat,
+        url('https://images.unsplash.com/photo-1597848212624-a19eb35e2651?w=400') 90% 60%/150px no-repeat,
+        url('https://images.unsplash.com/photo-1597848212624-a19eb35e2651?w=400') 5% 50%/130px no-repeat,
+        url('https://images.unsplash.com/photo-1597848212624-a19eb35e2651?w=400') 60% 15%/145px no-repeat,
+        url('https://images.unsplash.com/photo-1470509037663-253afd7f0f51?w=400') center/cover no-repeat;
+    backdrop-filter: blur(3px);
+}
+h1 {
+    color: #d63384;
+    font-weight: 300;
+    margin-bottom: 40px;
+    text-align: center;
+    padding: 0 20px;
+    font-size: 28px;
+}
+.card {
+    width: 90%;
+    max-width: 350px;
+    min-height: 220px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s ease;
+    cursor: pointer;
+}
+.card.flipped {
+    transform: rotateY(180deg);
+}
+.card-face {
+    position: absolute;
+    width: 100%;
+    min-height: 220px;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.95);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    font-size: 18px;
+    color: #d63384;
+    padding: 25px;
+    text-align: center;
+    line-height: 1.5;
+}
+.card-back {
+    transform: rotateY(180deg);
+    background: #fff0f5;
+    font-size: 36px;
+}
+.dots {
+    display: flex;
+    gap: 10px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 350px;
+    padding: 0 20px;
+}
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(214, 51, 132, 0.3);
+}
+.dot.active {
+    background: #d63384;
+}
+p {
+    color: #d63384;
+    font-size: 14px;
+    margin-top: 25px;
+    opacity: 0.7;
+}
+</style>
+</head>
+<body>
+<h1>For Chanda 🌻</h1>
+<div class="card" onclick="flip()" id="card">
+    <div class="card-face">When I met you Chanda<br>I didn't know we would go this far 🤔</div>
+    <div class="card-face card-back">❤️</div>
+</div>
+<div class="dots">
+    <div class="dot active"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+</div>
+<p>tap to flip</p>
+<script>
+var msgs = [
+    "When I met you Chanda<br>I didn't know we would go this far 🤔",
+    "By Far I mean not being able to spend even a single day without your text or thought 😔",
+    "You are the strongest woman I've ever met the bold personality of you is worth praising Chanda 🫂",
+    "Just be who you are do what you want you have my back always Cutie",
+    "When you call me 'MUNJHA SAEIN' my heart skips a beat 🥺",
+    "When you say you are only mine I feel the luckiest 🥹",
+    "You are beautiful, Kind, adorable, Hot and many more that I won't be able to write in words 😭",
+    "I found everything in you Chanda<br>My partner My best friend 🫂",
+    "You brings peace to my heart meri jaan 🥺",
+    "I can't give you a flower so I put your fav flower in the background 🌻",
+    "Just be with me I see my whole world in those pretty 👀",
+    "Eyes that I can look at for my whole life 👀",
+    "Eyes that are full of love for me 🥺",
+    "I love you Meri Guriya 🥺🫂",
+    "Thanks for everything yr Thanks for giving me the child my princess that lives inside you 🥺🥺",
+    "Thanks and I love you forever 😭😭😭"
+];
+var i = 0;
+function flip() {
+    if (i < msgs.length - 1) {
+        document.getElementById('card').classList.add('flipped');
+        setTimeout(function() {
+            i = i + 1;
+            document.querySelector('.card-face').innerHTML = msgs[i];
+            var dots = document.querySelectorAll('.dot');
+            for (var j = 0; j < dots.length; j++) {
+                dots[j].classList.remove('active');
+                if (j === i) {
+                    dots[j].classList.add('active');
+                }
+            }
+            document.getElementById('card').classList.remove('flipped');
+        }, 300);
+    }
+}
+</script>
+</body>
+</html>
